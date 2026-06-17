@@ -14,29 +14,148 @@
 
   <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="screen-login" class="screen active">
-    <div class="login-bg"></div>
-    <div class="login-container">
-      <div class="login-card">
-        <div class="login-brand">
-          <div class="logo-icon">
-            <span class="material-symbols-outlined">pets</span>
+    <div class="split-layout">
+      <div class="split-left">
+        <div class="split-left-bg">
+          <img src="image.png/screen.png" alt="Conexión ancestral" onerror="this.style.display='none';" />
+        </div>
+        <div class="split-left-overlay"></div>
+        <div class="split-left-text">
+          <span class="split-left-quote">"Legado Chiribaya: Honrando la conexión ancestral entre los seres humanos y sus fieles compañeros."</span>
+        </div>
+      </div>
+      <div class="split-right">
+        <div id="loginContainer">
+          <div class="login-card">
+            <div class="login-brand">
+              <div class="logo-icon">
+                <span class="material-symbols-outlined">pets</span>
+              </div>
+              <h1 class="logo-title">Wasimasi</h1>
+              <p class="logo-subtitle">Ecosistema Digital de Mascotas</p>
+            </div>
+            <p class="login-tagline">Bienestar animal con el corazón de los Andes</p>
+
+            <form id="loginForm" class="login-form">
+              <div class="form-group">
+                <label for="loginDocumento">DNI / RUC</label>
+                <input type="text" id="loginDocumento" class="input" placeholder="Ingresa tu DNI o RUC" required autocomplete="username" />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Contraseña</label>
+                <input type="password" id="loginPassword" class="input" placeholder="Ingresa tu contraseña" required autocomplete="current-password" />
+              </div>
+              <div class="form-group">
+                <label>Rol</label>
+                <div class="login-role-selector">
+                  <label class="role-option">
+                    <input type="radio" name="loginRol" value="dueno" checked />
+                    <span class="material-symbols-outlined">person</span>
+                    Dueño
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="loginRol" value="clinica" />
+                    <span class="material-symbols-outlined">local_hospital</span>
+                    Clínica
+                  </label>
+                </div>
+              </div>
+              <div id="loginError" class="login-error"></div>
+              <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                <span class="material-symbols-outlined">login</span>
+                Ingresar
+              </button>
+            </form>
+
+            <p class="login-footer" style="margin-top:1rem;">
+              ¿No tienes cuenta? <a href="#" onclick="mostrarRegistro(); return false;">Regístrate aquí</a>
+            </p>
+            <p class="login-footer">Wasimasi una iniciativa de alumnos de la conti</p>
           </div>
-          <h1 class="logo-title">Wasimasi</h1>
-          <p class="logo-subtitle">Ecosistema Digital de Mascotas</p>
         </div>
-        <p class="login-tagline">Bienestar animal con el corazón de los Andes</p>
-        <div class="login-divider"><span>Acceder como</span></div>
-        <div class="login-buttons">
-          <button class="btn btn-primary btn-large" onclick="enterAsOwner()">
-            <span class="material-symbols-outlined">person</span>
-            Entrar como Dueño
-          </button>
-          <button class="btn btn-secondary btn-large" onclick="enterAsClinic()">
-            <span class="material-symbols-outlined">local_hospital</span>
-            Entrar como Clínica
-          </button>
+
+        <div id="registerContainer" style="display:none;">
+          <div class="login-card">
+            <div class="login-brand">
+              <div class="logo-icon">
+                <span class="material-symbols-outlined">pets</span>
+              </div>
+              <h1 class="logo-title">Wasimasi</h1>
+              <p class="logo-subtitle">Crear nueva cuenta</p>
+            </div>
+
+            <form id="registerForm" class="login-form">
+              <div class="form-group">
+                <label>Rol</label>
+                <div class="login-role-selector">
+                  <label class="role-option">
+                    <input type="radio" name="registerRol" value="dueno" checked onchange="toggleRegistroCampos()" />
+                    <span class="material-symbols-outlined">person</span>
+                    Dueño
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="registerRol" value="clinica" onchange="toggleRegistroCampos()" />
+                    <span class="material-symbols-outlined">local_hospital</span>
+                    Clínica
+                  </label>
+                </div>
+              </div>
+
+              <!-- Campos comunes -->
+              <div class="form-group">
+                <label id="regLabelDocumento">DNI</label>
+                <input type="text" class="input" id="regDocumento" placeholder="Ingresa tu DNI" required />
+              </div>
+              <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" class="input" id="regCorreo" placeholder="correo@ejemplo.com" required />
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" class="input" id="regTelefono" placeholder="Ej. 999888777" />
+              </div>
+
+              <!-- Campos específicos: Dueño -->
+              <div id="regCamposDueno">
+                <div class="form-group">
+                  <label>Nombres</label>
+                  <input type="text" class="input" id="regNombres" placeholder="Tus nombres" required />
+                </div>
+                <div class="form-group">
+                  <label>Apellidos</label>
+                  <input type="text" class="input" id="regApellidos" placeholder="Tus apellidos" required />
+                </div>
+              </div>
+
+              <!-- Campos específicos: Clínica -->
+              <div id="regCamposClinica" style="display:none;">
+                <div class="form-group">
+                  <label>Nombre Comercial</label>
+                  <input type="text" class="input" id="regNombreComercial" placeholder="Nombre de la clínica" />
+                </div>
+                <div class="form-group">
+                  <label>Dirección</label>
+                  <input type="text" class="input" id="regDireccion" placeholder="Dirección de la clínica" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" class="input" id="regPassword" placeholder="Crea una contraseña segura" required autocomplete="new-password" />
+              </div>
+
+              <div id="registerError" class="login-error"></div>
+              <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+                <span class="material-symbols-outlined">person_add</span>
+                Crear Cuenta
+              </button>
+            </form>
+
+            <p class="login-footer" style="margin-top:1rem;">
+              ¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin(); return false;">Inicia sesión</a>
+            </p>
+          </div>
         </div>
-        <p class="login-footer">Versión 1.0 — Prototipo de Demostración</p>
       </div>
     </div>
   </div>
@@ -54,9 +173,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-user">Diego Quispe</span>
-        <div class="avatar">
-          <span class="material-symbols-outlined">person</span>
+        <div class="user-profile" onclick="toggleDropdown(event)">
+          <span class="topbar-user">Diego Quispe</span>
+          <div class="avatar">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+        </div>
+        <div class="user-dropdown" style="display:none;">
+          <div class="dropdown-item" onclick="toggleDarkMode()"><span class="material-symbols-outlined dropdown-dark-icon">dark_mode</span> <span class="dropdown-dark-text">Modo Oscuro</span></div>
+          <div class="dropdown-item" onclick="abrirConfiguracion()"><span class="material-symbols-outlined">settings</span> Configuración de Cuenta</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="logout()"><span class="material-symbols-outlined">logout</span> Cerrar Sesión</div>
         </div>
       </div>
     </header>
@@ -95,80 +222,10 @@
           <p class="text-muted">Tus mascotas registradas en Wasimasi</p>
         </div>
 
-        <div class="pet-grid">
-          <!-- Milanesa -->
-          <div class="pet-card" onclick="openPetModal('milanesa')">
-            <div class="pet-card-img" style="background: linear-gradient(135deg, #f5e6d3, #e8d5c4);">
-              <span class="material-symbols-outlined pet-placeholder" style="font-size:64px; color:#994126;">pets</span>
-            </div>
-            <div class="pet-card-body">
-              <div class="pet-card-header">
-                <h3>Milanesa</h3>
-                <span class="badge badge-tertiary">Felino</span>
-              </div>
-              <p class="pet-card-spec">Gata · 2 años · Doméstica</p>
-              <div class="pet-card-meta">
-                <span><span class="material-symbols-outlined meta-icon">badge</span> WM-2024-F887</span>
-                <span class="badge badge-success">Activo</span>
-              </div>
-              <div class="pet-card-actions">
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openPetModal('milanesa')">Ver DNI</span>
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openVaccinationModal('milanesa')">Vacunas</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Inti -->
-          <div class="pet-card" onclick="openPetModal('inti')">
-            <div class="pet-card-img" style="background: linear-gradient(135deg, #f0ece0, #e6dfd0);">
-              <span class="material-symbols-outlined pet-placeholder" style="font-size:64px; color:#3a6753;">pets</span>
-            </div>
-            <div class="pet-card-body">
-              <div class="pet-card-header">
-                <h3>Inti</h3>
-                <span class="badge badge-tertiary">Alpaca</span>
-              </div>
-              <p class="pet-card-spec">Alpaca · 4 años · Huacaya</p>
-              <div class="pet-card-meta">
-                <span><span class="material-symbols-outlined meta-icon">badge</span> ALP-2021-9844</span>
-                <span class="badge badge-success">Activo</span>
-              </div>
-              <div class="pet-card-actions">
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openPetModal('inti')">Ver DNI</span>
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openVaccinationModal('inti')">Vacunas</span>
-                <span class="btn btn-small btn-primary" onclick="event.stopPropagation(); showScreen('screen-medical-history')">Historial</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pachakuti -->
-          <div class="pet-card" onclick="openPetModal('pachakuti')">
-            <div class="pet-card-img" style="background: linear-gradient(135deg, #d4c9b8, #c4b8a5);">
-              <span class="material-symbols-outlined pet-placeholder" style="font-size:64px; color:#795600;">pets</span>
-            </div>
-            <div class="pet-card-body">
-              <div class="pet-card-header">
-                <h3>Pachakuti</h3>
-                <span class="badge badge-tertiary">Canino</span>
-              </div>
-              <p class="pet-card-spec">Perro de Montaña · 3 años</p>
-              <div class="pet-card-meta">
-                <span><span class="material-symbols-outlined meta-icon">badge</span> WM-2023-C449</span>
-                <span class="badge badge-success">Activo</span>
-              </div>
-              <div class="pet-card-actions">
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openPetModal('pachakuti')">Ver DNI</span>
-                <span class="btn btn-small btn-outline" onclick="event.stopPropagation(); openVaccinationModal('pachakuti')">Vacunas</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Add new card -->
-          <div class="pet-card pet-card-add" onclick="showToast('Agregar mascota — disponible en la V2')">
-            <div class="pet-card-add-inner">
-              <span class="material-symbols-outlined add-icon">add</span>
-              <p>Agregar Nueva Mascota</p>
-            </div>
+        <div class="pet-grid" id="pet-grid">
+          <div class="text-center" id="pet-grid-loading" style="grid-column:1/-1;padding:2rem;">
+            <div class="spinner"></div>
+            <p style="margin-top:1rem;color:var(--on-surface-variant);">Cargando mascotas...</p>
           </div>
         </div>
       </main>
@@ -188,9 +245,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-user">Dr. Quispe</span>
-        <div class="avatar avatar-md">
-          <span class="material-symbols-outlined">local_hospital</span>
+        <div class="user-profile" onclick="toggleDropdown(event)">
+          <span class="topbar-user">Dr. Quispe</span>
+          <div class="avatar avatar-md">
+            <span class="material-symbols-outlined">local_hospital</span>
+          </div>
+        </div>
+        <div class="user-dropdown" style="display:none;">
+          <div class="dropdown-item" onclick="toggleDarkMode()"><span class="material-symbols-outlined dropdown-dark-icon">dark_mode</span> <span class="dropdown-dark-text">Modo Oscuro</span></div>
+          <div class="dropdown-item" onclick="abrirConfiguracion()"><span class="material-symbols-outlined">settings</span> Configuración de Cuenta</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="logout()"><span class="material-symbols-outlined">logout</span> Cerrar Sesión</div>
         </div>
       </div>
     </header>
@@ -225,9 +290,13 @@
             <h2>Panel de Control</h2>
             <p class="text-muted">Centro de Bienestar Wasimasi — Casita de Perritos Cusco</p>
           </div>
-          <button class="btn btn-primary" onclick="showScreen('screen-register-attention')">
+          <button class="btn btn-primary" onclick="irARegistro()">
             <span class="material-symbols-outlined">medical_services</span>
             Registrar Atención
+          </button>
+          <button class="btn btn-outline" onclick="abrirVincularPaciente()">
+            <span class="material-symbols-outlined">link</span>
+            Vincular Paciente
           </button>
         </div>
 
@@ -237,7 +306,7 @@
               <span class="material-symbols-outlined">pets</span>
             </div>
             <div class="stat-info">
-              <span class="stat-value">1,248</span>
+              <span class="stat-value" id="stat-pacientes">0</span>
               <span class="stat-label">Pacientes Activos</span>
             </div>
           </div>
@@ -246,7 +315,7 @@
               <span class="material-symbols-outlined">vaccines</span>
             </div>
             <div class="stat-info">
-              <span class="stat-value">24</span>
+              <span class="stat-value" id="stat-vacunas">0</span>
               <span class="stat-label">Vacunas Hoy</span>
             </div>
           </div>
@@ -255,7 +324,7 @@
               <span class="material-symbols-outlined">description</span>
             </div>
             <div class="stat-info">
-              <span class="stat-value">186</span>
+              <span class="stat-value" id="stat-informes">0</span>
               <span class="stat-label">Informes Clínicos</span>
             </div>
           </div>
@@ -294,33 +363,12 @@
                   <th>Acción</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="clinica-pacientes-tbody">
                 <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f0ece0;">A</div>Illapa</div></td>
-                  <td><span class="badge badge-tertiary">Alpaca</span></td>
-                  <td class="text-muted">WM-77241</td>
-                  <td>Mateo Condori</td>
-                  <td>24 Oct, 2023</td>
-                  <td><span class="badge badge-success">Saludable</span></td>
-                  <td><button class="btn btn-small btn-outline" onclick="showScreen('screen-medical-history')">Ver</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#d4c9b8;">K</div>Kusi</div></td>
-                  <td><span class="badge badge-tertiary">Canino</span></td>
-                  <td class="text-muted">WM-99102</td>
-                  <td>Elena Huaman</td>
-                  <td>22 Oct, 2023</td>
-                  <td><span class="badge badge-warning">Vacunación</span></td>
-                  <td><button class="btn btn-small btn-outline" onclick="showScreen('screen-medical-history')">Ver</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f5e6d3;">M</div>Miski</div></td>
-                  <td><span class="badge badge-tertiary">Felino</span></td>
-                  <td class="text-muted">WM-44321</td>
-                  <td>Carlos Yupanqui</td>
-                  <td>20 Oct, 2023</td>
-                  <td><span class="badge badge-info">Chequeo</span></td>
-                  <td><button class="btn btn-small btn-outline" onclick="showScreen('screen-medical-history')">Ver</button></td>
+                  <td colspan="7" style="text-align:center;padding:1rem;color:var(--on-surface-variant);">
+                    <div class="spinner" style="margin:0 auto;"></div>
+                    <p style="margin-top:0.5rem;">Cargando pacientes...</p>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -343,9 +391,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-user">Dr. Quispe</span>
-        <div class="avatar avatar-md">
-          <span class="material-symbols-outlined">local_hospital</span>
+        <div class="user-profile" onclick="toggleDropdown(event)">
+          <span class="topbar-user">Dr. Quispe</span>
+          <div class="avatar avatar-md">
+            <span class="material-symbols-outlined">pets</span>
+          </div>
+        </div>
+        <div class="user-dropdown" style="display:none;">
+          <div class="dropdown-item" onclick="toggleDarkMode()"><span class="material-symbols-outlined dropdown-dark-icon">dark_mode</span> <span class="dropdown-dark-text">Modo Oscuro</span></div>
+          <div class="dropdown-item" onclick="abrirConfiguracion()"><span class="material-symbols-outlined">settings</span> Configuración de Cuenta</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="logout()"><span class="material-symbols-outlined">logout</span> Cerrar Sesión</div>
         </div>
       </div>
     </header>
@@ -380,9 +436,13 @@
             <h2>Lista de Pacientes</h2>
             <p class="text-muted">Centro de Bienestar Wasimasi — Casita de Perritos Cusco</p>
           </div>
-          <button class="btn btn-primary" onclick="showScreen('screen-register-attention')">
+          <button class="btn btn-primary" onclick="irARegistro()">
             <span class="material-symbols-outlined">add</span>
             Nueva Atención
+          </button>
+          <button class="btn btn-outline" onclick="abrirVincularPaciente()">
+            <span class="material-symbols-outlined">link</span>
+            Vincular Paciente
           </button>
         </div>
 
@@ -400,78 +460,12 @@
                   <th>Acción</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="full-pacientes-tbody">
                 <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f0ece0;">I</div>Inti Raymi</div></td>
-                  <td><span class="badge badge-tertiary">Alpaca</span></td>
-                  <td>4 años</td>
-                  <td class="text-muted">ALP-2021-9844</td>
-                  <td>Diego Quispe</td>
-                  <td>diego@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f5e6d3;">M</div>Milanesa</div></td>
-                  <td><span class="badge badge-tertiary">Felino</span></td>
-                  <td>2 años</td>
-                  <td class="text-muted">WM-2024-F887</td>
-                  <td>Camila Romero</td>
-                  <td>camila@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#d4c9b8;">P</div>Pachakuti</div></td>
-                  <td><span class="badge badge-tertiary">Canino</span></td>
-                  <td>3 años</td>
-                  <td class="text-muted">WM-2023-C449</td>
-                  <td>Diego Quispe</td>
-                  <td>diego@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f0ece0;">I</div>Illapa</div></td>
-                  <td><span class="badge badge-tertiary">Alpaca</span></td>
-                  <td>2 años</td>
-                  <td class="text-muted">WM-77241</td>
-                  <td>Mateo Condori</td>
-                  <td>mateo@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#d4c9b8;">K</div>Kusi</div></td>
-                  <td><span class="badge badge-tertiary">Canino</span></td>
-                  <td>5 años</td>
-                  <td class="text-muted">WM-99102</td>
-                  <td>Elena Huaman</td>
-                  <td>elena@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f5e6d3;">M</div>Miski</div></td>
-                  <td><span class="badge badge-tertiary">Felino</span></td>
-                  <td>1 año</td>
-                  <td class="text-muted">WM-44321</td>
-                  <td>Carlos Yupanqui</td>
-                  <td>carlos@example.com</td>
-                  <td><button class="btn btn-small btn-primary" onclick="showScreen('screen-medical-history')">Historial</button></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#f0ece0;">A</div>Apu</div></td>
-                  <td><span class="badge badge-tertiary">Alpaca</span></td>
-                  <td>3 años</td>
-                  <td class="text-muted">WM-2024-0892</td>
-                  <td>Juan Condori</td>
-                  <td>juan@example.com</td>
-                  <td><span class="badge badge-success">Completado</span></td>
-                </tr>
-                <tr>
-                  <td><div class="cell-name"><div class="cell-avatar" style="background:#d4c9b8;">K</div>Killa</div></td>
-                  <td><span class="badge badge-tertiary">Canino</span></td>
-                  <td>4 años</td>
-                  <td class="text-muted">WM-2023-1145</td>
-                  <td>Elena Quispe</td>
-                  <td>elena.q@example.com</td>
-                  <td><span class="badge badge-warning">En Proceso</span></td>
+                  <td colspan="7" style="text-align:center;padding:1rem;color:var(--on-surface-variant);">
+                    <div class="spinner" style="margin:0 auto;"></div>
+                    <p style="margin-top:0.5rem;">Cargando pacientes...</p>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -494,9 +488,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-user">Dr. Quispe</span>
-        <div class="avatar avatar-md">
-          <span class="material-symbols-outlined">account_circle</span>
+        <div class="user-profile" onclick="toggleDropdown(event)">
+          <span class="topbar-user">Dr. Quispe</span>
+          <div class="avatar avatar-md">
+            <span class="material-symbols-outlined">account_circle</span>
+          </div>
+        </div>
+        <div class="user-dropdown" style="display:none;">
+          <div class="dropdown-item" onclick="toggleDarkMode()"><span class="material-symbols-outlined dropdown-dark-icon">dark_mode</span> <span class="dropdown-dark-text">Modo Oscuro</span></div>
+          <div class="dropdown-item" onclick="abrirConfiguracion()"><span class="material-symbols-outlined">settings</span> Configuración de Cuenta</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="logout()"><span class="material-symbols-outlined">logout</span> Cerrar Sesión</div>
         </div>
       </div>
     </header>
@@ -515,7 +517,7 @@
           <span class="material-symbols-outlined">history</span>
           <span>Historial</span>
         </div>
-        <div class="sidenav-item" onclick="showScreen('screen-register-attention')">
+        <div class="sidenav-item" onclick="irARegistro()">
           <span class="material-symbols-outlined">note_add</span>
           <span>Nuevo Registro</span>
         </div>
@@ -532,7 +534,7 @@
         </div>
 
         <!-- Pet Profile Hero -->
-        <div class="profile-hero">
+        <div class="profile-hero" id="historial-profile-hero">
           <div class="profile-hero-avatar" style="background: linear-gradient(135deg, #f0ece0, #e6dfd0);">
             <span class="material-symbols-outlined" style="font-size:48px; color:#3a6753;">pets</span>
           </div>
@@ -568,8 +570,8 @@
         <div class="filter-bar">
           <div class="filter-group">
             <label>Clínica</label>
-            <select class="select">
-              <option>Todas las Clínicas</option>
+            <select class="select" id="filter-clinic">
+              <option value="all">Todas las Clínicas</option>
               <option>Clínica Los Andes</option>
               <option>Centro Veterinario Qosqo</option>
               <option>Casita de Perritos Cusco</option>
@@ -577,16 +579,14 @@
           </div>
           <div class="filter-group">
             <label>Año</label>
-            <select class="select">
-              <option>2024</option>
-              <option>2023</option>
-              <option>2022</option>
+            <select class="select" id="filter-year">
+              <option value="all">Todos los años</option>
             </select>
           </div>
         </div>
 
         <!-- Timeline -->
-        <div class="timeline">
+        <div class="timeline" id="historial-timeline">
           <!-- Entry 1 -->
           <div class="timeline-entry">
             <div class="timeline-dot"></div>
@@ -645,7 +645,7 @@
         </div>
 
         <div class="text-center" style="margin: 2rem 0;">
-          <button class="btn btn-primary" onclick="showScreen('screen-register-attention')">
+          <button class="btn btn-primary" onclick="irARegistro()">
             <span class="material-symbols-outlined">add</span>
             Añadir actualización al Historial Clínico
           </button>
@@ -667,9 +667,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-user">Dr. Quispe</span>
-        <div class="avatar avatar-md">
-          <span class="material-symbols-outlined">account_circle</span>
+        <div class="user-profile" onclick="toggleDropdown(event)">
+          <span class="topbar-user">Dr. Quispe</span>
+          <div class="avatar avatar-md">
+            <span class="material-symbols-outlined">account_circle</span>
+          </div>
+        </div>
+        <div class="user-dropdown" style="display:none;">
+          <div class="dropdown-item" onclick="toggleDarkMode()"><span class="material-symbols-outlined dropdown-dark-icon">dark_mode</span> <span class="dropdown-dark-text">Modo Oscuro</span></div>
+          <div class="dropdown-item" onclick="abrirConfiguracion()"><span class="material-symbols-outlined">settings</span> Configuración de Cuenta</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="logout()"><span class="material-symbols-outlined">logout</span> Cerrar Sesión</div>
         </div>
       </div>
     </header>
@@ -684,7 +692,7 @@
           <span class="material-symbols-outlined">group</span>
           <span>Pacientes</span>
         </div>
-        <div class="sidenav-item" onclick="showScreen('screen-medical-history')">
+        <div class="sidenav-item" onclick="mostrarHistorial()">
           <span class="material-symbols-outlined">history</span>
           <span>Historial</span>
         </div>
@@ -701,7 +709,7 @@
       <main class="main-content">
         <div class="register-layout">
           <!-- Left: Pet Profile -->
-          <div class="register-sidebar">
+          <div class="register-sidebar" id="register-sidebar">
             <div class="card">
               <div class="card-header" style="background: linear-gradient(135deg, #3a6753, #2d5241); color: white; border-radius: 16px 16px 0 0; padding: 1rem 1.25rem;">
                 <span class="material-symbols-outlined">pets</span>
@@ -762,9 +770,11 @@
               </div>
               <div class="card-body">
                 <form id="attentionForm">
+                  <input type="hidden" id="formIdMascota" />
+
                   <div class="form-group">
                     <label>Tipo de Evento</label>
-                    <select class="select" required>
+                    <select class="select" id="formMotivo" required>
                       <option value="">Seleccionar...</option>
                       <option>Consulta General</option>
                       <option>Vacunación</option>
@@ -777,22 +787,22 @@
 
                   <div class="form-group">
                     <label>Fecha de Atención</label>
-                    <input type="text" class="input" value="02 de Junio, 2026" readonly />
+                    <input type="text" class="input" id="formFecha" readonly />
                   </div>
 
                   <div class="form-group">
                     <label>Diagnóstico Clínico</label>
-                    <textarea class="textarea" rows="3" placeholder="Describe el diagnóstico..." required></textarea>
+                    <textarea class="textarea" id="formDiagnostico" rows="3" placeholder="Describe el diagnóstico..." required></textarea>
                   </div>
 
                   <div class="form-group">
                     <label>Evolución y Solución</label>
-                    <textarea class="textarea" rows="3" placeholder="Describe la evolución y el tratamiento aplicado..." required></textarea>
+                    <textarea class="textarea" id="formEvolucion" rows="3" placeholder="Describe la evolución y el tratamiento aplicado..." required></textarea>
                   </div>
 
                   <div class="form-group form-group-accent">
                     <label>Medicación Recetada</label>
-                    <textarea class="textarea" rows="3" placeholder="Nombre del medicamento, dosis, frecuencia..."></textarea>
+                    <textarea class="textarea" id="formMedicacion" rows="3" placeholder="Nombre del medicamento, dosis, frecuencia..."></textarea>
                   </div>
 
                   <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
@@ -819,8 +829,136 @@
     </div>
   </div>
 
+  <!-- ==================== ADD PET MODAL ==================== -->
+  <div id="add-pet-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Agregar Nueva Mascota</h3>
+        <button class="btn-icon" onclick="cerrarAddPet()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addPetForm">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="input" id="addPetNombre" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Especie</label>
+              <select class="select" id="addPetEspecie" required>
+                <option value="">Seleccionar...</option>
+                <option value="Canino">Canino</option>
+                <option value="Felino">Felino</option>
+                <option value="Alpaca">Alpaca</option>
+                <option value="Ave">Ave</option>
+                <option value="Roedor">Roedor</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <input type="text" id="especie_otra" placeholder="Especifique la especie..." style="display:none;margin-top:10px;" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sexo</label>
+              <select class="select" id="addPetSexo" required>
+                <option value="">Seleccionar...</option>
+                <option value="Macho">Macho</option>
+                <option value="Hembra">Hembra</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Raza</label>
+              <input type="text" class="input" id="addPetRaza" placeholder="Ej. Labrador, Siames..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha de Nacimiento</label>
+              <input type="date" class="input" id="addPetFecha" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Foto</label>
+            <input type="file" class="input" id="fotoMascota" accept="image/*" />
+          </div>
+          <div class="form-actions" style="margin-top:1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="cerrarAddPet()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="addPetBtn">
+              <span class="material-symbols-outlined">add</span> Registrar Mascota
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIGURACIÓN DE CUENTA MODAL ==================== -->
+  <div id="config-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Configuración de Cuenta</h3>
+        <button class="btn-icon" onclick="cerrarConfiguracion()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="formConfiguracion">
+          <div class="form-group">
+            <label class="form-label">Foto de Perfil / Logo</label>
+            <input type="file" class="input" id="configFoto" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="input" id="configTelefono" placeholder="Ej. 999888777" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nueva Contraseña</label>
+            <input type="password" class="input" id="configPassword" placeholder="Dejar en blanco si no deseas cambiarla" autocomplete="new-password" />
+          </div>
+          <div class="form-actions" style="margin-top:1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="cerrarConfiguracion()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="configBtn">
+              <span class="material-symbols-outlined">save</span> Guardar Cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST ==================== -->
   <div id="toast" class="toast"></div>
+
+  <!-- ==================== CHATBOT ==================== -->
+  <button id="chatbot-fab" class="chatbot-fab" onclick="toggleChat()" aria-label="Abrir chat">
+    <span class="material-symbols-outlined">smart_toy</span>
+  </button>
+
+  <div id="chatbot-window" class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <span class="material-symbols-outlined">smart_toy</span>
+        <div>
+          <div class="chatbot-name">WasiBot</div>
+          <div class="chatbot-status">En línea</div>
+        </div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChat()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chatbot-msg bot">
+        <div class="msg-bubble">¡Hola! Soy WasiBot, tu asistente de Wasimasi. ¿En qué puedo ayudarte?</div>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Escribe tu mensaje..." autocomplete="off" />
+      <button class="chatbot-send" id="chatbot-send" onclick="sendChat()">
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
